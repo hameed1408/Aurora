@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT AURORA - AI-Powered Cyber Safety Companion</title>
+  <meta name="description" content="AI-Powered Cyber Safety Companion for Everyday People. Detect threats, understand scams, recover from incidents, and stay safe online.">
+
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/pages.css">
+</head>
+<body>
+
+  <div id="app-wrapper">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-shield-halved"></i>
+        </div>
+        <div class="brand-text">
+          <h2>AURORA</h2>
+          <span>Cyber Safety Companion</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li class="nav-category">Main Dashboard</li>
+        <li class="nav-item active" data-view="dashboard">
+          <a href="#dashboard"><i class="fas fa-house-shield"></i> Safety Center</a>
+        </li>
+
+        <li class="nav-category">Safety Tools</li>
+        <li class="nav-item" data-view="url_analyzer">
+          <a href="#url_analyzer"><i class="fas fa-link"></i> URL Analyzer</a>
+        </li>
+        <li class="nav-item" data-view="email_analyzer">
+          <a href="#email_analyzer"><i class="fas fa-envelope-open-text"></i> Email Analyzer</a>
+        </li>
+        <li class="nav-item" data-view="malware_analyzer">
+          <a href="#malware_analyzer"><i class="fas fa-file-shield"></i> Malware Scanner</a>
+        </li>
+        <li class="nav-item" data-view="device_security">
+          <a href="#device_security"><i class="fas fa-laptop-medical"></i> Device Health</a>
+        </li>
+
+        <li class="nav-category">AI & Emergency</li>
+        <li class="nav-item" data-view="emergency_mode">
+          <a href="#emergency_mode" style="color:var(--danger);"><i class="fas fa-triangle-exclamation"></i> Emergency Mode</a>
+        </li>
+        <li class="nav-item" data-view="complaint_center">
+          <a href="#complaint_center"><i class="fas fa-file-contract"></i> Complaint Assistant</a>
+        </li>
+        <li class="nav-item" data-view="ai_cyber_teacher">
+          <a href="#ai_cyber_teacher"><i class="fas fa-robot"></i> AI Cyber Teacher</a>
+        </li>
+        <li class="nav-item" data-view="threat_intel">
+          <a href="#threat_intel"><i class="fas fa-globe"></i> Threat Intelligence</a>
+        </li>
+
+        <li class="nav-category">Account & History</li>
+        <li class="nav-item" data-view="history">
+          <a href="#history"><i class="fas fa-history"></i> History & Reports</a>
+        </li>
+        <li class="nav-item" data-view="settings">
+          <a href="#settings"><i class="fas fa-sliders"></i> Settings & Profile</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-emergency">
+        <button class="btn-emergency-sidebar trigger-emergency">
+          <i class="fas fa-shield-virus"></i> 🚨 I Think I Was Hacked
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main id="main-content">
+
+      <!-- Top Header Navigation -->
+      <header id="topbar">
+        <div class="page-title" style="display:flex; align-items:center; gap:12px;">
+          <h1 id="current-page-title">Cyber Safety Center</h1>
+          <span id="topbar-demo-status" class="badge badge-confidence" style="display:none;">PRESENTATION MODE ACTIVE</span>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Landing Page Quick Switch -->
+          <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="LandingPageModule.showLanding()">
+            <i class="fas fa-eye"></i> Landing Page
+          </button>
+
+          <!-- Presentation Mode Toggle -->
+          <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px; border-color:var(--primary);" onclick="DemoModeModule.toggleDemoMode()" title="Shortcut: Alt+D">
+            <i class="fas fa-desktop"></i> Presentation Mode (Alt+D)
+          </button>
+
+          <!-- Judge Mode Toggle -->
+          <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="PresenterNotesModule.toggleJudgeMode()" title="Toggle Simplified View for Judges">
+            <i class="fas fa-gavel"></i> Judge Mode
+          </button>
+
+          <!-- Emergency Topbar Button -->
+          <button class="btn btn-danger trigger-emergency" style="padding:6px 12px; font-size:12px;">
+            <i class="fas fa-triangle-exclamation"></i> Emergency Help
+          </button>
+
+          <!-- Notifications Icon -->
+          <div class="icon-btn" data-view="notifications" title="Educational Notifications">
+            <i class="fas fa-bell"></i>
+            <div id="topbar-notif-badge" class="notification-badge" style="display:none;">0</div>
+          </div>
+
+          <!-- Auth & User Pill -->
+          <button id="btn-auth-trigger" class="btn btn-primary" onclick="document.getElementById('modal-auth').style.display='flex'" style="padding:6px 14px; font-size:12px;">
+            <i class="fas fa-user-lock"></i> Login / Register
+          </button>
+
+          <div id="user-profile-menu" class="user-profile-pill" style="display:none;" data-view="settings">
+            <div class="avatar-circle">A</div>
+            <span id="topbar-user-name" style="font-size:13px; font-weight:600;">User</span>
+            <button class="btn btn-secondary" style="padding:2px 8px; font-size:10px; margin-left:8px;" onclick="AuthModule.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Viewport Views Container -->
+      <div id="view-container">
+
+        <!-- 0. LANDING PAGE -->
+        <section id="view-landing" class="page-view">
+          <div class="card hero-score-card" style="text-align:center; padding:60px 20px; background:linear-gradient(135deg, rgba(16, 24, 39, 0.95), rgba(5, 8, 22, 0.98)); border:1px solid var(--border-glow);">
+            <div style="width:80px; height:80px; background:linear-gradient(135deg, var(--primary), var(--secondary)); border-radius:20px; display:inline-flex; align-items:center; justify-content:center; font-size:42px; color:#fff; box-shadow:var(--shadow-glow); margin-bottom:20px;">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <h1 style="font-size:38px; font-weight:800; background:linear-gradient(90deg, #fff, var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:12px;">
+              PROJECT AURORA
+            </h1>
+            <h3 style="font-size:20px; color:var(--text-muted); font-weight:400; max-width:650px; margin:0 auto 28px auto;">
+              AI-Powered Cyber Safety Companion for Everyday People. Detect Phishing Links, Scan Emails, Check Files, Audit Device Health, and Recover from Incidents.
+            </h3>
+
+            <div style="display:flex; gap:16px; justify-content:center; margin-bottom:40px;">
+              <button class="btn btn-primary" style="padding:14px 28px; font-size:16px;" onclick="LandingPageModule.enterApp()">
+                <i class="fas fa-rocket"></i> Launch Cyber Safety Companion
+              </button>
+              <button class="btn btn-secondary" style="padding:14px 28px; font-size:16px;" onclick="document.getElementById('modal-auth').style.display='flex'">
+                <i class="fas fa-user-lock"></i> Sign In / Register
+              </button>
+            </div>
+
+            <!-- Feature Cards Grid -->
+            <div class="grid-4" style="text-align:left;">
+              <div class="card" style="margin-bottom:0;">
+                <i class="fas fa-link" style="font-size:28px; color:var(--primary); margin-bottom:10px;"></i>
+                <h4>URL Safety Check</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">SSL inspection, WHOIS age, and typosquatting heuristics.</p>
+              </div>
+              <div class="card" style="margin-bottom:0;">
+                <i class="fas fa-envelope-open-text" style="font-size:28px; color:var(--secondary); margin-bottom:10px;"></i>
+                <h4>Email Scam Scanner</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">EML parser, SPF/DKIM header checks, and link extractor.</p>
+              </div>
+              <div class="card" style="margin-bottom:0;">
+                <i class="fas fa-file-shield" style="font-size:28px; color:var(--success); margin-bottom:10px;"></i>
+                <h4>Malware File Inspector</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">MD5/SHA256 calculation, VirusTotal v3 API scan.</p>
+              </div>
+              <div class="card" style="margin-bottom:0;">
+                <i class="fas fa-shield-virus" style="font-size:28px; color:var(--danger); margin-bottom:10px;"></i>
+                <h4>Emergency Recovery</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">1930 Helpline guide, bank freeze, and Incident PDF.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. CYBER SAFETY CENTER (DASHBOARD) -->
+        <section id="view-dashboard" class="page-view active">
+          
+          <!-- Hero Security Score & Checklist -->
+          <div class="grid-2">
+            <div class="card hero-score-card">
+              <div class="card-header">
+                <h3><i class="fas fa-shield-heart"></i> Today's Digital Security Score</h3>
+                <span id="dash-score-verdict" class="badge badge-safe">EXCELLENT</span>
+              </div>
+              <div class="score-display-wrapper">
+                <div id="dash-score-circle" class="score-circle" style="--score-pct: 85;">
+                  <div class="score-circle-inner">
+                    <span id="dash-score-number" class="score-number">85</span>
+                    <span class="score-label">Out of 100</span>
+                  </div>
+                </div>
+                <div>
+                  <h3 id="dash-score-desc" style="font-size:16px; margin-bottom:8px;">Your digital environment is well protected!</h3>
+                  <div style="background:var(--bg-dark); padding:10px 14px; border-radius:var(--radius-btn); margin-bottom:12px; font-size:12px; border:1px solid var(--border-color);">
+                    <i class="fas fa-circle-info text-secondary"></i> <strong>Real DB Score:</strong> Calculated dynamically from your actual stored SQLite scan history and completed safety checklist tasks.
+                  </div>
+                  <button class="btn btn-primary" style="padding:8px 16px; font-size:12px;" data-view="device_security">
+                    <i class="fas fa-laptop-medical"></i> Run Device Audit
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cyber Safety Checklist Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-list-check"></i> Cyber Safety Checklist</h3>
+                <span id="checklist-pct-text" style="font-weight:700; color:var(--secondary);">50% Completed</span>
+              </div>
+              <div class="checklist-progress-bar">
+                <div id="checklist-progress-fill" class="checklist-fill" style="width:50%;"></div>
+              </div>
+              <div id="checklist-items-container" style="max-height:220px; overflow-y:auto;">
+                <!-- Dynamic Checklist Items -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons & Explanations -->
+          <h3 style="margin-bottom:16px;"><i class="fas fa-bolt" style="color:var(--secondary);"></i> Quick Action Safety Tools</h3>
+          <div class="grid-4" style="margin-bottom:24px;">
+            <div class="card" style="cursor:pointer; text-align:center; padding:20px;" data-view="url_analyzer">
+              <i class="fas fa-link" style="font-size:32px; color:var(--primary); margin-bottom:10px;"></i>
+              <h4>Check a Link</h4>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Test suspicious URLs & SMS links for phishing</p>
+            </div>
+            <div class="card" style="cursor:pointer; text-align:center; padding:20px;" data-view="email_analyzer">
+              <i class="fas fa-envelope-open-text" style="font-size:32px; color:var(--secondary); margin-bottom:10px;"></i>
+              <h4>Check an Email</h4>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Scan emails & headers for scam indicators</p>
+            </div>
+            <div class="card" style="cursor:pointer; text-align:center; padding:20px;" data-view="malware_analyzer">
+              <i class="fas fa-file-shield" style="font-size:32px; color:var(--success); margin-bottom:10px;"></i>
+              <h4>Scan a File</h4>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Check .apk, .exe, .pdf files for malware</p>
+            </div>
+            <div class="card" style="cursor:pointer; text-align:center; padding:20px;" data-view="emergency_mode">
+              <i class="fas fa-triangle-exclamation" style="font-size:32px; color:var(--danger); margin-bottom:10px;"></i>
+              <h4>I Have Been Hacked</h4>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Get emergency recovery action plan</p>
+            </div>
+          </div>
+
+          <!-- Recent Scans & Stats -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-clock-rotate-left"></i> Stored Analysis History</h3>
+                <a href="#history" data-view="history" style="font-size:12px;">View All History →</a>
+              </div>
+              <div id="dash-recent-scans-list">
+                <!-- Recent scans list -->
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-chart-pie"></i> Safety Overview Stats</h3>
+              </div>
+              <div class="grid-3" style="text-align:center;">
+                <div style="background:var(--bg-dark); padding:16px; border-radius:var(--radius-btn);">
+                  <div id="dash-stat-scans" style="font-size:24px; font-weight:800; color:var(--secondary);">0</div>
+                  <div style="font-size:12px; color:var(--text-muted);">Total Scans</div>
+                </div>
+                <div style="background:var(--bg-dark); padding:16px; border-radius:var(--radius-btn);">
+                  <div id="dash-stat-incidents" style="font-size:24px; font-weight:800; color:var(--danger);">0</div>
+                  <div style="font-size:12px; color:var(--text-muted);">Incidents Logged</div>
+                </div>
+                <div style="background:var(--bg-dark); padding:16px; border-radius:var(--radius-btn);">
+                  <div id="dash-stat-complaints" style="font-size:24px; font-weight:800; color:var(--primary);">0</div>
+                  <div style="font-size:12px; color:var(--text-muted);">Complaints Drafted</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. URL ANALYZER -->
+        <section id="view-url_analyzer" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-link"></i> URL Safety Check</h3>
+            </div>
+            <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">
+              Paste any suspicious link, SMS website, or web address below to check if it is safe, suspicious, or an unsafe phishing scam.
+            </p>
+            <div style="display:flex; gap:12px;">
+              <input type="text" id="url-input" class="form-control" placeholder="https://example-banking-verify.com/login" style="flex:1;">
+              <button id="btn-analyze-url" class="btn btn-primary" onclick="URLAnalyzerModule.analyze()">
+                <i class="fas fa-search"></i> Check Link Safety
+              </button>
+            </div>
+          </div>
+
+          <!-- URL Result Card -->
+          <div id="url-result-card" class="card" style="display:none;">
+            <div id="url-result-banner" class="result-banner SAFE"></div>
+            
+            <h3 style="margin-bottom:16px;">Analysis Breakdown (3 Core Questions)</h3>
+            <div class="three-questions-grid">
+              <div class="q-box">
+                <h4><i class="fas fa-question-circle"></i> 1. Is it Safe?</h4>
+                <div id="url-q-safe"></div>
+              </div>
+              <div class="q-box">
+                <h4><i class="fas fa-circle-info"></i> 2. Why?</h4>
+                <div id="url-q-why"></div>
+              </div>
+              <div class="q-box">
+                <h4><i class="fas fa-compass"></i> 3. What should I do next?</h4>
+                <div id="url-q-next"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. EMAIL ANALYZER -->
+        <section id="view-email_analyzer" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-envelope-open-text"></i> Email & Scam Analyzer</h3>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label style="font-size:13px; font-weight:600; color:var(--text-muted);">Paste Email Text or Headers:</label>
+                <textarea id="email-text-input" class="form-control" placeholder="Paste the subject, sender, or text of the suspicious email here..."></textarea>
+              </div>
+              <div>
+                <label style="font-size:13px; font-weight:600; color:var(--text-muted);">OR Upload .eml File:</label>
+                <div class="dropzone" onclick="document.getElementById('email-file-input').click()">
+                  <i class="fas fa-file-import"></i>
+                  <p>Click or drag & drop .eml file here</p>
+                  <span id="email-file-name" style="font-size:12px; color:var(--secondary);"></span>
+                </div>
+                <input type="file" id="email-file-input" accept=".eml" style="display:none;" onchange="EmailAnalyzerModule.handleFileSelect(this)">
+              </div>
+            </div>
+            <button id="btn-analyze-email" class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="EmailAnalyzerModule.analyze()">
+              <i class="fas fa-search"></i> Analyze Email for Scams
+            </button>
+          </div>
+
+          <!-- Email Result Card -->
+          <div id="email-result-card" class="card" style="display:none;">
+            <div id="email-result-banner" class="result-banner SAFE"></div>
+            <div class="three-questions-grid">
+              <div class="q-box">
+                <h4>1. Is it Safe?</h4>
+                <div id="email-q-safe"></div>
+              </div>
+              <div class="q-box">
+                <h4>2. Why?</h4>
+                <div id="email-q-why"></div>
+              </div>
+              <div class="q-box">
+                <h4>3. What should I do next?</h4>
+                <div id="email-q-next"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MALWARE SCANNER -->
+        <section id="view-malware_analyzer" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-file-shield"></i> Malware & File Safety Scanner</h3>
+            </div>
+            <div class="dropzone" onclick="document.getElementById('malware-file-input').click()">
+              <i class="fas fa-cloud-arrow-up"></i>
+              <h3>Upload File (.apk, .exe, .zip, .pdf, .docx)</h3>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Calculates SHA256 hashes & scans for embedded malware code</p>
+              <div id="malware-file-name"></div>
+            </div>
+            <input type="file" id="malware-file-input" style="display:none;" onchange="MalwareAnalyzerModule.handleFileSelect(this)">
+
+            <!-- Demo Sample Selectors -->
+            <div style="margin-top:16px; font-size:12px;">
+              <strong style="color:var(--text-muted);">Select Demo Sample Target:</strong>
+              <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="MalwareAnalyzerModule.selectDemoSample('invoice_statement_2026.pdf')">PDF Invoice Sample</button>
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="MalwareAnalyzerModule.selectDemoSample('bank_update.exe')">EXE Executable Sample</button>
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="MalwareAnalyzerModule.selectDemoSample('free_premium_mod.apk')">APK Android Sample</button>
+              </div>
+            </div>
+
+            <button id="btn-scan-file" class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="MalwareAnalyzerModule.scan()">
+              <i class="fas fa-shield-virus"></i> Scan File for Threats
+            </button>
+          </div>
+
+          <!-- Malware Result Card -->
+          <div id="malware-result-card" class="card" style="display:none;">
+            <div id="malware-result-banner" class="result-banner SAFE"></div>
+            <div class="three-questions-grid">
+              <div class="q-box">
+                <h4>1. Is it Safe?</h4>
+                <div id="malware-q-safe"></div>
+              </div>
+              <div class="q-box">
+                <h4>2. Why?</h4>
+                <div id="malware-q-why"></div>
+              </div>
+              <div class="q-box">
+                <h4>3. What should I do next?</h4>
+                <div id="malware-q-next"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. DEVICE SECURITY HEALTH CHECK -->
+        <section id="view-device_security" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-laptop-medical"></i> Device Security Health Check</h3>
+            </div>
+            <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">
+              Aurora audits your browser environment connection and self-reported system habits to compute an overall 0-100 Device Health Score.
+            </p>
+            <div class="grid-3" style="margin-bottom:20px;">
+              <div>
+                <label style="font-size:13px; font-weight:600;">Password Strength:</label>
+                <select id="device-pw-select" class="form-control">
+                  <option value="STRONG">Strong (12+ chars, random)</option>
+                  <option value="MODERATE">Moderate (8-11 chars)</option>
+                  <option value="WEAK">Weak / Reused Password</option>
+                </select>
+              </div>
+              <div style="display:flex; flex-direction:column; justify-content:center;">
+                <label><input type="checkbox" id="device-os-check" checked> OS Security Updates Installed</label>
+                <label><input type="checkbox" id="device-av-check" checked> Antivirus / Firewall Active</label>
+              </div>
+              <div style="display:flex; flex-direction:column; justify-content:center;">
+                <label><input type="checkbox" id="device-2fa-check" checked> Two-Factor Auth (2FA) Active</label>
+              </div>
+            </div>
+            <button id="btn-run-device-audit" class="btn btn-primary" style="width:100%;" onclick="DeviceSecurityModule.runAudit()">
+              <i class="fas fa-microchip"></i> Run Device Health Audit
+            </button>
+          </div>
+
+          <!-- Device Audit Result -->
+          <div id="device-result-card" class="card" style="display:none;">
+            <div id="device-result-banner" class="result-banner SAFE"></div>
+            <div class="grid-2">
+              <div>
+                <h4>Diagnostic Checks Breakdown:</h4>
+                <div id="device-checks-list" style="margin-top:12px;"></div>
+              </div>
+              <div>
+                <h4>Actionable Recommendations:</h4>
+                <ul id="device-recs-list" style="margin-top:12px; padding-left:18px; line-height:1.6;"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. EMERGENCY MODE ("I THINK I WAS HACKED") -->
+        <section id="view-emergency_mode" class="page-view">
+          <div class="card" style="border:1px solid var(--danger-glow);">
+            <div class="card-header">
+              <h3 style="color:var(--danger);"><i class="fas fa-shield-virus"></i> 🚨 Emergency Mode ("I Think I Was Hacked")</h3>
+              <span class="badge badge-unsafe">STAY CALM - WE ARE HERE TO HELP</span>
+            </div>
+
+            <!-- Step Dot Bar -->
+            <div class="step-indicator-bar">
+              <div class="step-dot active">1</div>
+              <div class="step-dot">2</div>
+              <div class="step-dot">3</div>
+            </div>
+
+            <!-- Step 1: Incident Type -->
+            <div class="emergency-wizard-step active">
+              <h3>Step 1: What happened?</h3>
+              <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Select the type of security incident you experienced:</p>
+              
+              <div class="form-group">
+                <select id="emg-type" class="form-control">
+                  <option value="Social Media / WhatsApp Hack">Social Media or WhatsApp Account Takeover</option>
+                  <option value="Online Financial / UPI Scam">Online Financial / UPI Money Transfer Fraud</option>
+                  <option value="Encrypted Ransomware">Computer Files Locked / Encrypted (Ransomware)</option>
+                  <option value="Email & Credential Theft">Email Compromise / Password Stolen</option>
+                </select>
+              </div>
+
+              <button class="btn btn-danger" onclick="EmergencyModeModule.nextStep()">
+                Continue to Details <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Step 2: Questionnaire -->
+            <div class="emergency-wizard-step">
+              <h3>Step 2: Collect Incident Information</h3>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Affected Account / Phone Number:</label>
+                  <input type="text" id="emg-account" class="form-control" placeholder="e.g. +91 9876543210 or your_email@gmail.com">
+                </div>
+                <div class="form-group">
+                  <label>Date & Time Occurred:</label>
+                  <input type="date" id="emg-date" class="form-control">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Financial Loss Amount (if any):</label>
+                <input type="number" id="emg-loss" class="form-control" placeholder="0.00">
+              </div>
+
+              <div class="form-group">
+                <label>Brief Description of What Happened:</label>
+                <textarea id="emg-desc" class="form-control" placeholder="Explain how the incident occurred, messages received, or links clicked..."></textarea>
+              </div>
+
+              <div style="display:flex; gap:12px;">
+                <button class="btn btn-secondary" onclick="EmergencyModeModule.prevStep()">Back</button>
+                <button id="btn-submit-incident" class="btn btn-danger" onclick="EmergencyModeModule.submitIncident()">
+                  Generate Emergency Recovery Plan <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Recovery Plan & PDF -->
+            <div class="emergency-wizard-step">
+              <div class="result-banner UNSAFE">
+                <div>
+                  <span class="badge badge-unsafe">EMERGENCY ACTION PLAN</span>
+                  <h2 style="margin-top:8px;" id="emg-classification">Online Scam Incident</h2>
+                  <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Reference No: <code id="emg-ref-num">AUR-INC-2026-001</code></p>
+                </div>
+                <a id="btn-download-incident-pdf" class="btn btn-danger" href="#" target="_blank">
+                  <i class="fas fa-file-pdf"></i> Download Incident Report PDF
+                </a>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <h4>Immediate Recovery Steps:</h4>
+                  <div id="emg-recovery-steps-list" style="margin-top:12px;"></div>
+                </div>
+                <div>
+                  <h4>Evidence Collection Checklist:</h4>
+                  <ul id="emg-evidence-list" style="margin-top:12px; padding-left:18px; line-height:1.6;"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. CYBERCRIME COMPLAINT ASSISTANT -->
+        <section id="view-complaint_center" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-file-contract"></i> Cybercrime Complaint Assistant</h3>
+            </div>
+            <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">
+              Aurora compiles a formatted, official Cybercrime Complaint Statement ready to submit to police authorities and cybercrime portals.
+            </p>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Complaint Type:</label>
+                <select id="cmp-type" class="form-control">
+                  <option value="Online Financial Fraud">Online Financial Fraud / UPI Scam</option>
+                  <option value="Identity Theft">Identity Theft / Account Hijacking</option>
+                  <option value="Social Media Abuse">Social Media Harassment & Cyberstalking</option>
+                  <option value="Phishing Scam">Phishing Link / Loan App Fraud</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Victim Full Name:</label>
+                <input type="text" id="cmp-name" class="form-control" placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label>Victim Email:</label>
+                <input type="email" id="cmp-email" class="form-control" placeholder="victim@example.com">
+              </div>
+              <div class="form-group">
+                <label>Victim Phone Number:</label>
+                <input type="text" id="cmp-phone" class="form-control" placeholder="+91 9876543210">
+              </div>
+              <div class="form-group">
+                <label>Suspect Details (Phone / Bank / UPI ID):</label>
+                <input type="text" id="cmp-suspect" class="form-control" placeholder="Suspect phone, bank account, or handle...">
+              </div>
+              <div class="form-group">
+                <label>Loss Amount (INR / USD):</label>
+                <input type="number" id="cmp-loss" class="form-control" placeholder="0.00">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Detailed Narrative of Incident:</label>
+              <textarea id="cmp-desc" class="form-control" placeholder="Describe the chronological events of how the cybercrime occurred..."></textarea>
+            </div>
+
+            <button id="btn-generate-complaint" class="btn btn-primary" style="width:100%;" onclick="ComplaintCenterModule.generateComplaint()">
+              <i class="fas fa-file-contract"></i> Compile Official Complaint Statement
+            </button>
+          </div>
+
+          <!-- Complaint Result -->
+          <div id="cmp-result-card" class="card" style="display:none;">
+            <div class="card-header">
+              <h3>Formatted Complaint Statement Preview</h3>
+              <a id="btn-download-complaint-pdf" class="btn btn-success" href="#" target="_blank">
+                <i class="fas fa-download"></i> Download Complaint PDF
+              </a>
+            </div>
+
+            <pre id="cmp-statement-text" style="background:var(--bg-dark); padding:16px; border-radius:var(--radius-btn); white-space:pre-wrap; font-size:12px; margin-bottom:20px; border:1px solid var(--border-color);"></pre>
+
+            <h4>Required Documents to Attach:</h4>
+            <ul id="cmp-docs-list" style="padding-left:18px; margin-top:8px; line-height:1.6;"></ul>
+          </div>
+        </section>
+
+        <!-- 8. AI CYBER TEACHER -->
+        <section id="view-ai_cyber_teacher" class="page-view">
+          <div class="card" style="height: calc(100vh - 160px); display:flex; flex-direction:column;">
+            <div class="card-header">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <h3><i class="fas fa-robot" style="color:var(--secondary);"></i> Multilingual AI Cyber Teacher</h3>
+                <div id="chat-topic-badge" style="display:flex; gap:8px;">
+                  <span class="badge badge-safe"><i class="fas fa-bookmark"></i> Topic: General Safety</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="AICyberTeacherModule.clearChat()"><i class="fas fa-broom"></i> Clear Chat</button>
+                <select id="chat-language-select" class="form-control" style="width:140px; padding:6px 12px; font-size:12px;">
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi (हिंदी)</option>
+                  <option value="Telugu">Telugu (తెలుగు)</option>
+                  <option value="Tamil">Tamil (தமிழ்)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div id="chat-window-messages" style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column;">
+              <div style="align-self:flex-start; background:var(--bg-dark); border:1px solid var(--border-color); padding:16px; border-radius:18px; max-width:85%; margin-bottom:16px;">
+                <div style="font-weight:700; color:var(--secondary); margin-bottom:6px;"><i class="fas fa-robot"></i> Aurora AI Cyber Teacher:</div>
+                <p style="font-size:14px; line-height:1.5;">
+                  Hello! I am your AI Cyber Teacher. Ask me any question about phishing, scams, passwords, ransomware, or staying safe online. I maintain session context and explain everything clearly!
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                  <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="AICyberTeacherModule.ask('What is Phishing?')">What is Phishing?</button>
+                  <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="AICyberTeacherModule.ask('Give a real-life example')">Give a real-life example</button>
+                  <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="AICyberTeacherModule.ask('How do OTP scams work?')">How do OTP scams work?</button>
+                  <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="AICyberTeacherModule.ask('When should I report cybercrime?')">When should I report?</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div style="display:flex; gap:12px; margin-top:12px;">
+              <input type="text" id="chat-input" class="form-control" placeholder="Ask your question (e.g. How do I create a safe password?)..." onkeypress="if(event.key==='Enter') AICyberTeacherModule.ask()">
+              <button class="btn btn-primary" onclick="AICyberTeacherModule.ask()">
+                <i class="fas fa-paper-plane"></i> Ask Teacher
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. THREAT INTELLIGENCE -->
+        <section id="view-threat_intel" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-globe"></i> Global Threat Intelligence & IOC Search</h3>
+            </div>
+            <div style="display:flex; gap:12px; margin-bottom:20px;">
+              <input type="text" id="intel-ioc-input" class="form-control" placeholder="Search IP address, domain name, or file hash (MD5/SHA256)...">
+              <button class="btn btn-primary" onclick="ThreatIntelModule.searchIOC()">
+                <i class="fas fa-search"></i> Search IOC
+              </button>
+            </div>
+
+            <!-- IOC Search Result Card -->
+            <div id="intel-ioc-result" class="card" style="display:none; background:var(--bg-dark);">
+              <h4>IOC Search Result:</h4>
+              <div style="margin-top:10px; font-size:13px;">
+                <p>Type: <strong id="ioc-res-type">Domain</strong></p>
+                <p>Verdict: <span id="ioc-res-verdict"></span></p>
+                <p>Associated Threat: <span id="ioc-res-details"></span></p>
+              </div>
+            </div>
+
+            <!-- Feed Tabs -->
+            <div class="grid-2">
+              <div>
+                <h4>Latest Security Vulnerabilities (CVEs):</h4>
+                <div id="intel-cves-list" style="margin-top:12px;"></div>
+              </div>
+              <div>
+                <h4>MITRE ATT&CK Framework References:</h4>
+                <div id="intel-mitre-list" style="margin-top:12px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. HISTORY & REPORTS -->
+        <section id="view-history" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-history"></i> Categorized History & Reports</h3>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="CompareResultsModule.showModal()"><i class="fas fa-columns"></i> Compare Results</button>
+                <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="HistoryModule.exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+              </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+              <button class="btn history-tab-btn btn-primary" data-cat="all" onclick="HistoryModule.loadHistory('all')">All History</button>
+              <button class="btn history-tab-btn btn-secondary" data-cat="url" onclick="HistoryModule.loadHistory('url')">URLs</button>
+              <button class="btn history-tab-btn btn-secondary" data-cat="email" onclick="HistoryModule.loadHistory('email')">Emails</button>
+              <button class="btn history-tab-btn btn-secondary" data-cat="malware" onclick="HistoryModule.loadHistory('malware')">Malware</button>
+              <button class="btn history-tab-btn btn-secondary" data-cat="device" onclick="HistoryModule.loadHistory('device')">Device Audits</button>
+              <button class="btn history-tab-btn btn-secondary" data-cat="incident" onclick="HistoryModule.loadHistory('incident')">Incidents</button>
+              <button class="btn history-tab-btn btn-secondary" data-cat="complaint" onclick="HistoryModule.loadHistory('complaint')">Complaints</button>
+            </div>
+
+            <div id="history-records-container">
+              <!-- History Table Container -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. NOTIFICATIONS -->
+        <section id="view-notifications" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-bell"></i> Educational Notifications Drawer</h3>
+              <button class="btn btn-secondary" onclick="NotificationsModule.markAllRead()">Mark All Read</button>
+            </div>
+            <div id="notifications-list-container">
+              <!-- Dynamic Notifications List -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. SIMPLIFIED SETTINGS -->
+        <section id="view-settings" class="page-view">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-user-gear"></i> User Profile & Account Settings</h3>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Username:</label>
+                <input type="text" id="set-username" class="form-control" value="Admin User" readonly>
+              </div>
+              <div class="form-group">
+                <label>Email Address:</label>
+                <input type="email" id="set-email" class="form-control" value="admin@aurora.sec" readonly>
+              </div>
+            </div>
+            <button class="btn btn-danger" style="margin-top:10px;" onclick="AuthModule.logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout of Aurora
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-universal-access"></i> Accessibility Preferences</h3>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <label><input type="checkbox" id="toggle-high-contrast" onchange="SettingsModule.savePreferences()"> High Contrast Mode</label>
+              <label><input type="checkbox" id="toggle-large-text" onchange="SettingsModule.savePreferences()"> Large Text Mode</label>
+              <label><input type="checkbox" id="toggle-simple-lang" onchange="SettingsModule.savePreferences()"> Simple Beginner Language Mode</label>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- FLOATING PRESENTATION MODE CONTROL PANEL -->
+  <div id="demo-control-panel">
+    <div class="demo-panel-header">
+      <strong style="color:var(--secondary); font-size:14px;"><i class="fas fa-desktop"></i> Presentation Control Panel</strong>
+      <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;" onclick="DemoModeModule.toggleDemoMode()">&times;</button>
+    </div>
+
+    <!-- Scenario Selector Library -->
+    <div class="form-group" style="margin-bottom:12px;">
+      <label style="font-size:11px; font-weight:700; color:var(--secondary);">Demo Scenario Library (9 Presets):</label>
+      <select class="form-control" style="font-size:12px; padding:6px 10px;" onchange="DemoModeModule.selectScenario(this.value)">
+        <option value="">-- Select Demo Scenario --</option>
+        <option value="bank_phishing">1. Banking Phishing Website</option>
+        <option value="amazon_email">2. Fake Amazon Email</option>
+        <option value="whatsapp_otp">3. WhatsApp OTP Scam</option>
+        <option value="malicious_apk">4. Malicious APK</option>
+        <option value="fake_pdf">5. Fake PDF Invoice</option>
+        <option value="suspicious_zip">6. Suspicious ZIP File</option>
+        <option value="identity_theft">7. Identity Theft Case</option>
+        <option value="upi_fraud">8. UPI Fraud Complaint</option>
+        <option value="social_hack">9. Social Media Account Hack</option>
+      </select>
+    </div>
+
+    <!-- Timer Controls -->
+    <div class="demo-timer-box">
+      <div id="demo-timer-display" class="demo-timer-num">05:00</div>
+      <div style="display:flex; gap:6px; justify-content:center; margin-top:8px;">
+        <button class="btn btn-secondary" style="padding:2px 8px; font-size:11px;" onclick="DemoModeModule.startTimer()"><i class="fas fa-play"></i> Start</button>
+        <button class="btn btn-secondary" style="padding:2px 8px; font-size:11px;" onclick="DemoModeModule.pauseTimer()"><i class="fas fa-pause"></i> Pause</button>
+        <button class="btn btn-secondary" style="padding:2px 8px; font-size:11px;" onclick="DemoModeModule.resetTimer()"><i class="fas fa-rotate"></i> Reset</button>
+      </div>
+    </div>
+
+    <!-- Demo Progress Tracker -->
+    <h5 style="margin-bottom:6px; color:var(--text-muted);">Guided Walkthrough Flow:</h5>
+    <div id="demo-tracker-container" style="max-height:150px; overflow-y:auto; margin-bottom:12px;"></div>
+
+    <!-- Presenter Cue Cards Box -->
+    <div id="presenter-notes-box" style="background:var(--bg-dark); border:1px solid var(--border-color); padding:10px; border-radius:var(--radius-btn); margin-bottom:12px;">
+      <div id="presenter-notes-content">
+        <!-- Presenter Cue Cards -->
+      </div>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; padding:8px; font-size:13px;" onclick="ExpoSummaryModule.showSummary()">
+      <i class="fas fa-award"></i> Show Expo Conclusion Summary
+    </button>
+  </div>
+
+  <!-- SIDE-BY-SIDE COMPARE RESULTS MODAL -->
+  <div id="modal-compare-results" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; z-index:2500;">
+    <div class="card" style="width:750px; max-height:85vh; overflow-y:auto;">
+      <div class="card-header">
+        <h3><i class="fas fa-columns" style="color:var(--secondary);"></i> Side-by-Side Analysis Comparison</h3>
+        <button style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;" onclick="CompareResultsModule.closeModal()">&times;</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div>
+          <label style="font-size:12px; font-weight:600;">Select Analysis 1:</label>
+          <select id="compare-select-1" class="form-control" onchange="CompareResultsModule.compare()"></select>
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:600;">Select Analysis 2:</label>
+          <select id="compare-select-2" class="form-control" onchange="CompareResultsModule.compare()"></select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div id="compare-card-1" style="background:var(--bg-dark); padding:14px; border-radius:var(--radius-btn); border:1px solid var(--border-color);"></div>
+        <div id="compare-card-2" style="background:var(--bg-dark); padding:14px; border-radius:var(--radius-btn); border:1px solid var(--border-color);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPO CONCLUSION SUMMARY MODAL -->
+  <div id="modal-expo-summary" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; z-index:3000;">
+    <div class="card" style="width:520px; border:2px solid var(--primary); box-shadow:var(--shadow-glow);">
+      <div class="card-header">
+        <h2 style="color:var(--secondary);"><i class="fas fa-trophy"></i> 🎉 PROJECT AURORA Demonstration Complete</h2>
+        <button style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;" onclick="ExpoSummaryModule.closeSummary()">&times;</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px; text-align:center;">
+        <div style="background:var(--bg-dark); padding:12px; border-radius:var(--radius-btn);">
+          <div id="expo-sum-duration" style="font-size:24px; font-weight:800; color:var(--secondary);">05:00</div>
+          <div style="font-size:11px; color:var(--text-muted);">Demo Duration</div>
+        </div>
+        <div style="background:var(--bg-dark); padding:12px; border-radius:var(--radius-btn);">
+          <div id="expo-sum-score" style="font-size:24px; font-weight:800; color:var(--success);">85</div>
+          <div style="font-size:11px; color:var(--text-muted);">Final Security Health</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; margin-bottom:20px;">
+        <div class="checklist-item"><span>Total Safety Scans Run:</span> <strong id="expo-sum-scans">0</strong></div>
+        <div class="checklist-item"><span>Active Threats Detected:</span> <strong id="expo-sum-unsafe" class="text-danger">0</strong></div>
+        <div class="checklist-item"><span>Incident Reports Drafted:</span> <strong id="expo-sum-incidents">0</strong></div>
+        <div class="checklist-item"><span>Cybercrime Complaints Compiled:</span> <strong id="expo-sum-complaints">0</strong></div>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-bottom:16px;">
+        <a class="btn btn-primary" style="flex:1;" href="/api/expo/summary-pdf" target="_blank">
+          <i class="fas fa-file-pdf"></i> Export Demo Summary PDF
+        </a>
+      </div>
+
+      <p style="font-size:12px; color:var(--text-muted); text-align:center;">
+        Thank you for evaluating PROJECT AURORA — AI-Powered Cyber Safety Companion.
+      </p>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="modal-auth" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; z-index:2000;">
+    <div class="card" style="width:420px; position:relative;">
+      <button style="position:absolute; top:16px; right:16px; background:none; border:none; color:var(--text-muted); font-size:18px; cursor:pointer;" onclick="document.getElementById('modal-auth').style.display='none'">&times;</button>
+      
+      <div id="auth-form-login">
+        <h3>Sign In to Aurora</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Enter your credentials to access saved history and PDF reports.</p>
+        <div class="form-group">
+          <label>Email or Username:</label>
+          <input type="text" id="auth-login-user" class="form-control" placeholder="admin@aurora.sec">
+        </div>
+        <div class="form-group">
+          <label>Password:</label>
+          <input type="password" id="auth-login-pass" class="form-control" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="AuthModule.login()">Sign In</button>
+        <p style="font-size:12px; text-align:center;">Don't have an account? <a href="#" onclick="AuthModule.toggleForm('register')">Register here</a></p>
+      </div>
+
+      <div id="auth-form-register" style="display:none;">
+        <h3>Create Aurora Account</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Set up your local account to track your digital security health.</p>
+        <div class="form-group">
+          <label>Username:</label>
+          <input type="text" id="auth-reg-user" class="form-control" placeholder="alex_cyber">
+        </div>
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="email" id="auth-reg-email" class="form-control" placeholder="alex@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password:</label>
+          <input type="password" id="auth-reg-pass" class="form-control" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="AuthModule.register()">Create Account</button>
+        <p style="font-size:12px; text-align:center;">Already registered? <a href="#" onclick="AuthModule.toggleForm('login')">Sign In here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="/static/js/api_client.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/landing.js"></script>
+  <script src="/static/js/demo_mode.js"></script>
+  <script src="/static/js/presenter_notes.js"></script>
+  <script src="/static/js/compare_results.js"></script>
+  <script src="/static/js/expo_summary.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/url_analyzer.js"></script>
+  <script src="/static/js/email_analyzer.js"></script>
+  <script src="/static/js/malware_analyzer.js"></script>
+  <script src="/static/js/device_security.js"></script>
+  <script src="/static/js/emergency_mode.js"></script>
+  <script src="/static/js/complaint_center.js"></script>
+  <script src="/static/js/ai_cyber_teacher.js"></script>
+  <script src="/static/js/threat_intel.js"></script>
+  <script src="/static/js/history.js"></script>
+  <script src="/static/js/notifications.js"></script>
+  <script src="/static/js/settings.js"></script>
+
+  <!-- Inline Auth Switcher Script -->
+  <script>
+    const AuthModule = {
+      toggleForm(mode) {
+        document.getElementById('auth-form-login').style.display = mode === 'login' ? 'block' : 'none';
+        document.getElementById('auth-form-register').style.display = mode === 'register' ? 'block' : 'none';
+      },
+      async login() {
+        const u = document.getElementById('auth-login-user').value.trim();
+        const p = document.getElementById('auth-login-pass').value.trim();
+        try {
+          const res = await API.post('/api/auth/login', { email: u, password: p });
+          UI.showToast('Welcome back, ' + res.data.username + '!', 'success');
+          document.getElementById('modal-auth').style.display = 'none';
+          window.location.reload();
+        } catch(e){}
+      },
+      async register() {
+        const u = document.getElementById('auth-reg-user').value.trim();
+        const e = document.getElementById('auth-reg-email').value.trim();
+        const p = document.getElementById('auth-reg-pass').value.trim();
+        try {
+          const res = await API.post('/api/auth/register', { username: u, email: e, password: p });
+          UI.showToast('Account created successfully!', 'success');
+          document.getElementById('modal-auth').style.display = 'none';
+          window.location.reload();
+        } catch(e){}
+      },
+      async logout() {
+        try {
+          await API.post('/api/auth/logout');
+          UI.showToast('Logged out.', 'info');
+          window.location.reload();
+        } catch(e){}
+      }
+    };
+  </script>
+</body>
+</html>
