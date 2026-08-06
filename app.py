@@ -62,6 +62,9 @@ def create_app(config_name=None):
     app.register_blueprint(expo_bp)
     app.register_blueprint(main_bp)
 
+    # Ensure Upload Folder exists
+    os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
     # Create tables automatically inside context
     with app.app_context():
         db.create_all()
@@ -72,5 +75,7 @@ def create_app(config_name=None):
 app = create_app()
 
 if __name__ == '__main__':
-    print("🚀 Starting Project Aurora - AI Cyber Safety Companion Server...")
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    debug_mode = os.environ.get('FLASK_ENV', 'development') == 'development'
+    print(f"🚀 Starting Project Aurora - AI Cyber Safety Companion Server on port {port}...")
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)
